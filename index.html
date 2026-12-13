@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistente de RH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <section class="stage" id="stage" aria-label="Assistente virtual">
+    <svg viewBox="0 0 300 390" role="img" aria-label="Avatar da assistente de RH">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6CDAE"/><stop offset="1" stop-color="#E6A987"/></linearGradient>
+        <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A3425"/><stop offset="1" stop-color="#2A160E"/></linearGradient>
+        <linearGradient id="blazer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4F7C"/><stop offset="1" stop-color="#16304F"/></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE08A"/><stop offset="1" stop-color="#C9962B"/></linearGradient>
+        <radialGradient id="iris" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#A5683B"/><stop offset="1" stop-color="#4A2713"/></radialGradient>
+        <radialGradient id="blush"><stop offset="0" stop-color="#F0747A" stop-opacity=".5"/><stop offset="1" stop-color="#F0747A" stop-opacity="0"/></radialGradient>
+        <clipPath id="mouthClip"><ellipse cx="150" cy="203" rx="15" ry="10"/></clipPath>
+      </defs>
+
+      <circle cx="150" cy="215" r="150" fill="#FBE29A"/>
+      <ellipse cx="150" cy="386" rx="120" ry="10" fill="#C99A1F" opacity=".25"/>
+
+      <!-- cabelo de trás -->
+      <g class="head">
+        <path d="M62 170 C50 78 100 44 150 44 C202 44 250 78 238 170 C247 232 240 300 254 338 C222 352 190 336 180 300 L120 300 C110 336 78 352 46 338 C60 300 53 232 62 170Z" fill="url(#hair)"/>
+      </g>
+
+      <!-- corpo -->
+      <g class="body">
+        <path d="M24 390 C24 322 76 290 150 290 C224 290 276 322 276 390Z" fill="url(#blazer)"/>
+        <path d="M112 292 L150 352 L188 292 L176 290 L150 326 L124 290Z" fill="#fff"/>
+        <path d="M112 292 L150 352 L128 390 L84 390 L96 318Z" fill="#1B3A61"/>
+        <path d="M188 292 L150 352 L172 390 L216 390 L204 318Z" fill="#1B3A61"/>
+        <path d="M150 352 L150 390" stroke="#102640" stroke-width="2"/>
+        <circle cx="150" cy="364" r="3" fill="url(#gold)"/>
+        <path d="M60 330 Q64 350 62 390" stroke="#102640" stroke-width="1.5" fill="none" opacity=".5"/>
+        <path d="M240 330 Q236 350 238 390" stroke="#102640" stroke-width="1.5" fill="none" opacity=".5"/>
+      </g>
+
+      <!-- pescoço -->
+      <path d="M133 236 L133 290 Q150 312 167 290 L167 236Z" fill="#E0A27F"/>
+      <path d="M133 262 Q150 280 167 262 L167 236 L133 236Z" fill="#C98B69" opacity=".45"/>
+      <path d="M126 292 Q150 318 174 292 L168 288 Q150 306 132 288Z" fill="#fff"/>
+      <circle cx="150" cy="314" r="4.5" fill="url(#gold)"/>
+      <path d="M130 294 Q150 322 170 294" stroke="url(#gold)" stroke-width="1.5" fill="none"/>
+
+      <!-- braço acenando -->
+      <g id="arm">
+        <path d="M244 338 L270 268" stroke="url(#blazer)" stroke-width="28" stroke-linecap="round"/>
+        <path d="M262 272 L280 280" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="282" cy="250" rx="14" ry="17" fill="url(#skin)" transform="rotate(14 282 250)"/>
+        <g fill="url(#skin)"><rect x="268" y="226" width="7" height="20" rx="3.5" transform="rotate(-10 271 236)"/><rect x="277" y="222" width="7" height="22" rx="3.5"/><rect x="286" y="224" width="7" height="21" rx="3.5" transform="rotate(8 289 234)"/><rect x="294" y="230" width="6" height="18" rx="3" transform="rotate(18 297 239)"/><rect x="262" y="246" width="6" height="16" rx="3" transform="rotate(-50 265 254)"/></g>
+      </g>
+
+      <!-- cabeça -->
+      <g class="head">
+        <path d="M88 152 C88 100 118 80 150 80 C182 80 212 100 212 152 C212 200 186 238 150 238 C114 238 88 200 88 152Z" fill="url(#skin)"/>
+        <ellipse cx="150" cy="226" rx="26" ry="8" fill="#D9936F" opacity=".25"/>
+                
+        <ellipse cx="108" cy="190" rx="16" ry="10" fill="url(#blush)"/>
+        <ellipse cx="192" cy="190" rx="16" ry="10" fill="url(#blush)"/>
+
+        <g class="brow">
+          <path d="M104 143 Q122 129 142 138 Q123 135 104 147Z" fill="#3A2016"/>
+          <path d="M158 138 Q178 129 196 143 Q177 135 158 147Z" fill="#3A2016"/>
+        </g>
+
+        <g class="eye">
+          <path d="M110 158 Q124 145 138 158 Q124 168 110 158Z" fill="#fff"/>
+          <circle cx="125" cy="157" r="6.8" fill="url(#iris)"/><circle cx="125" cy="157" r="3" fill="#1A0D07"/>
+          <circle cx="128" cy="154" r="2.2" fill="#fff"/><circle cx="122" cy="160" r="1.1" fill="#fff" opacity=".7"/>
+          <path d="M109 158 Q124 143 139 157" stroke="#1E100A" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M109 158 L103 154" stroke="#1E100A" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g class="eye">
+          <path d="M162 157 Q176 145 190 158 Q176 168 162 157Z" fill="#fff"/>
+          <circle cx="175" cy="157" r="6.8" fill="url(#iris)"/><circle cx="175" cy="157" r="3" fill="#1A0D07"/>
+          <circle cx="178" cy="154" r="2.2" fill="#fff"/><circle cx="172" cy="160" r="1.1" fill="#fff" opacity=".7"/>
+          <path d="M161 157 Q176 143 191 158" stroke="#1E100A" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M191 158 L197 154" stroke="#1E100A" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+
+        <path d="M150 164 Q146 182 140 185 Q150 191 160 185" stroke="#C98B66" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="150" cy="176" rx="3" ry="6" fill="#fff" opacity=".18"/>
+
+        <g id="smile">
+          <path d="M132 204 Q141 197 150 200 Q159 197 168 204 Q150 210 132 204Z" fill="#C24B5A"/>
+          <path d="M132 204 Q150 224 168 204 Q150 211 132 204Z" fill="#E0707C"/>
+          <ellipse cx="150" cy="214" rx="6" ry="1.6" fill="#fff" opacity=".35"/>
+        </g>
+        <g id="mouthOpen">
+          <ellipse cx="150" cy="203" rx="15" ry="10" fill="#5C1822"/>
+          <g clip-path="url(#mouthClip)"><rect x="132" y="192" width="36" height="6" fill="#fff"/><ellipse cx="150" cy="212" rx="9" ry="5" fill="#E0707C"/></g>
+          <ellipse cx="150" cy="203" rx="15" ry="10" fill="none" stroke="#C24B5A" stroke-width="3"/>
+        </g>
+
+        <!-- franja -->
+        <path d="M86 170 C78 96 116 64 152 64 C198 64 226 98 214 170 C214 136 202 110 184 100 C168 118 140 124 112 120 C98 130 90 148 86 170Z" fill="url(#hair)"/>
+        <path d="M120 80 Q150 70 184 84 M108 96 Q140 78 176 92" stroke="#8A5A40" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/>
+        <path d="M88 118 C80 180 84 218 96 238 C94 210 98 180 104 140 C100 128 94 120 88 118Z" fill="url(#hair)"/>
+        <path d="M212 118 C220 180 216 218 204 238 C206 210 202 180 196 140 C200 128 206 120 212 118Z" fill="url(#hair)"/>
+        <!-- brincos -->
+        <circle cx="92" cy="200" r="4.5" fill="url(#gold)"/><path d="M92 204 L92 212" stroke="url(#gold)" stroke-width="2"/><circle cx="92" cy="215" r="3.5" fill="url(#gold)"/>
+        <circle cx="208" cy="200" r="4.5" fill="url(#gold)"/><path d="M208 204 L208 212" stroke="url(#gold)" stroke-width="2"/><circle cx="208" cy="215" r="3.5" fill="url(#gold)"/>
+      </g>
+    </svg>
+    <div class="nametag"><strong id="botName"></strong><span id="status">Online</span></div>
+  </section>
+
+  <section class="chat">
+    <header>
+      <h1 id="title"></h1>
+      <label class="voice"><input type="checkbox" id="voice"> Ativar voz</label>
+    </header>
+    <div id="log" role="log" aria-live="polite"></div>
+    <div id="chips" class="chips" aria-label="Perguntas frequentes"></div>
+    <form id="form">
+      <input id="input" autocomplete="off" placeholder="Digite sua dúvida…" aria-label="Sua pergunta">
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+</main>
+<script src="faq.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
