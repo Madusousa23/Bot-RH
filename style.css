@@ -1,0 +1,56 @@
+:root{--ink:#12263A;--navy:#1E3A5F;--sun:#F4C95D;--bg:#F5F7FA;--line:#D8DFE8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Trebuchet MS","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.app{display:grid;grid-template-columns:minmax(300px,42%) 1fr;height:100%}
+.stage{background:var(--sun);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden;padding-top:2rem}
+.stage svg{width:min(100%,420px);height:auto;max-height:80vh;display:block}
+.nametag{position:absolute;left:1.5rem;top:1.5rem;display:flex;flex-direction:column;font-size:1.4rem}
+.nametag span{font-size:.95rem;margin-top:.2rem}
+.nametag span::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#1E8E5A;margin-right:.4rem}
+.stage.talking .nametag span::before{background:var(--navy)}
+
+/* animação do avatar */
+.head,.body,#arm,.eye,.brow{transform-box:view-box}
+.head{transform-origin:150px 250px;animation:float 5s ease-in-out infinite}
+.body{transform-origin:150px 390px;animation:breathe 4s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:50% 30%;animation:blink 4.5s infinite}
+#mouthOpen{display:none;transform-box:view-box;transform-origin:150px 203px;transition:transform .08s}
+.talking #smile{display:none}
+.talking #mouthOpen{display:block}
+.talking .head{animation:nod .55s ease-in-out infinite}
+.talking .brow{animation:brow .7s ease-in-out infinite}
+#arm{opacity:0;transform-origin:242px 340px;transition:opacity .3s}
+.waving #arm{opacity:1;animation:wave .55s ease-in-out infinite alternate}
+@keyframes float{50%{transform:translateY(-4px) rotate(1.2deg)}}
+@keyframes breathe{50%{transform:scaleY(1.015)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes nod{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(3px)}}
+@keyframes brow{50%{transform:translateY(-3px)}}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+
+/* chat */
+.chat{display:flex;flex-direction:column;min-height:0;padding:1.25rem 1.5rem}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+h1{font-size:1.25rem;margin:0}
+.voice{font-size:.9rem;cursor:pointer;display:flex;gap:.4rem;align-items:center}
+#log{flex:1;overflow-y:auto;padding:1rem 0;display:flex;flex-direction:column;gap:.7rem}
+.msg{max-width:80%;padding:.7rem 1rem;border-radius:16px;line-height:1.5;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding-bottom:.8rem}
+.chips button{font:inherit;font-size:.88rem;background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:999px;padding:.4rem .8rem;cursor:pointer}
+.chips button:hover{background:var(--navy);color:#fff}
+form{display:flex;gap:.6rem}
+input[type=text],#input{flex:1;font:inherit;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;background:#fff}
+form button{font:inherit;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:0 1.4rem;cursor:pointer}
+:focus-visible{outline:3px solid #2F6FDE;outline-offset:2px}
+
+@media(max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:34vh 1fr}
+  .stage{padding-top:0}
+  .stage svg{height:100%;width:auto}
+  .nametag{font-size:1.1rem;left:1rem;top:.8rem}
+  .msg{max-width:92%}
+}
+@media(prefers-reduced-motion:reduce){.head,.body,.eye,.brow,#arm{animation:none!important}}
